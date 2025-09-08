@@ -22,14 +22,32 @@ class Rectangle:
         return (self.width ** 2 + self.height ** 2) ** .5
 
     def get_picture(self):
+        if self.width > 50 or self.height > 50:
+            return 'Too big for picture.'
         picture = ''
         for h in range(self.height):
             picture += self.width * '*' + '\n'
         return picture
 
-    def get_amount_inside(self, width, height):
-        return self.width // width * self.height // height
+    def get_amount_inside(self, cls):
+        return self.width // cls.width * self.height // cls.height
 
 
 class Square(Rectangle):
-    pass
+    def __init__(self, side):
+        super().__init__(side, side)  # call Rectangle's __init__ with width = height = side
+
+    def __str__(self):
+        return f"Square(side={self.width})"
+
+    def set_side(self, side):
+        super().__init__(side, side)
+
+    def set_width(self, width):
+        super().__init__(width, width)
+
+    def set_height(self, height):
+        super().__init__(height, height)
+
+
+print(Rectangle(4,8).get_amount_inside(Rectangle(3, 6)))
