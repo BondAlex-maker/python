@@ -39,7 +39,7 @@ def experiment(hat, expected_balls, num_balls_drawn, num_experiments):
 
         if not Counter(expected_balls_list) - Counter(balls_list):
             count += 1
-    return f'{count / num_experiments:.3f}'
+    return count / num_experiments
 
 
 hat1 = Hat(black=6, red=4, green=3)
